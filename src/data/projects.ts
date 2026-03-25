@@ -11,6 +11,7 @@ export interface Project {
   domain: string
   domainColor: string
   stack: string[]
+  diagram?: string
   content: {
     es: ProjectContent
     en: ProjectContent
@@ -21,6 +22,7 @@ export const projects: Project[] = [
   {
     id: 'file-processing',
     domain: 'Cloud Processing',
+    diagram: '/diagrams/file-processing.svg',
     domainColor: 'accent',
     stack: ['AWS S3', 'SQS', 'ECS', 'Fargate', 'CloudWatch', 'TypeScript', 'Node.js'],
     content: {
@@ -43,6 +45,7 @@ export const projects: Project[] = [
   {
     id: 'shared-validations',
     domain: 'Microservices',
+    diagram: '/diagrams/shared-validations.svg',
     domainColor: 'success',
     stack: ['Node.js', 'TypeScript', 'API Gateway', 'Docker', 'ECS', 'PostgreSQL'],
     content: {
@@ -65,6 +68,7 @@ export const projects: Project[] = [
   {
     id: 'async-integrations',
     domain: 'Event-Driven',
+    diagram: '/diagrams/async-integrations.svg',
     domainColor: 'warning',
     stack: ['AWS SNS', 'SQS', 'EventBridge', 'Lambda', 'Node.js', 'TypeScript', 'CloudWatch'],
     content: {
@@ -87,6 +91,7 @@ export const projects: Project[] = [
   {
     id: 'enterprise-platform',
     domain: 'Cloud Architecture',
+    diagram: '/diagrams/enterprise-platform.svg',
     domainColor: 'purple',
     stack: ['AWS VPC', 'RDS', 'ECS', 'ALB', 'CDK', 'GitHub Actions', 'TypeScript', 'CloudWatch'],
     content: {
