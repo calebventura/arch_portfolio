@@ -4,7 +4,7 @@ import { Mail, Linkedin, Github, Download, ArrowRight } from 'lucide-react'
 const CONTACT_LINKS = [
   {
     label:  'Enviar email',
-    href:   'mailto:caleb@example.com',
+    href:   'mailto:caleb.ventura.v@gmail.com',
     icon:   Mail,
     variant: 'primary' as const,
     external: false,

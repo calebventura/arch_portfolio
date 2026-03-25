@@ -13,7 +13,7 @@ const LINKS = [
   },
   {
     label: 'Email',
-    href:  'mailto:caleb@example.com',
+    href:  'mailto:caleb.ventura.v@gmail.com',
     icon:  Mail,
   },
 ] as const

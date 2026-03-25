@@ -60,7 +60,7 @@ export default function Navbar() {
           </a>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav aria-label="Navegación principal" className="hidden md:flex items-center gap-1">
             {NAV_LINKS.map(({ label, href }) => {
               const sectionId = href.replace('#', '')
               const isActive  = activeId === sectionId
@@ -146,7 +146,7 @@ export default function Navbar() {
                 </button>
               </div>
 
-              <nav className="flex flex-col gap-1 p-4 flex-1">
+              <nav aria-label="Navegación móvil" className="flex flex-col gap-1 p-4 flex-1">
                 {NAV_LINKS.map(({ label, href }) => {
                   const sectionId = href.replace('#', '')
                   const isActive  = activeId === sectionId
