@@ -1,3 +1,4 @@
+import { LanguageProvider } from './context/LanguageContext'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import ScrollProgressBar from './components/ui/ScrollProgressBar'
@@ -14,6 +15,7 @@ import Contact from './components/sections/Contact'
 
 export default function App() {
   return (
+    <LanguageProvider>
     <div className="min-h-screen bg-bg-primary text-text-primary">
       {/* Skip to main content — keyboard accessibility */}
       <a
@@ -38,5 +40,6 @@ export default function App() {
       <Footer />
       <BackToTop />
     </div>
+    </LanguageProvider>
   )
 }

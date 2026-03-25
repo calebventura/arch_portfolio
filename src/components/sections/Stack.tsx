@@ -5,6 +5,7 @@ import {
 } from 'lucide-react'
 import { stackCategories } from '../../data/stack'
 import { useAnimation } from '../../hooks/useAnimation'
+import { useLanguage } from '../../context/LanguageContext'
 
 const ICON_MAP: Record<string, React.ElementType> = {
   Cloud, Code2, Network, Database, Box, GitBranch, ShieldCheck,
@@ -12,12 +13,13 @@ const ICON_MAP: Record<string, React.ElementType> = {
 
 export default function Stack() {
   const { fadeUp, staggerContainer, cardHover, viewport } = useAnimation()
+  const { lang, t } = useLanguage()
   const container = staggerContainer(0.07)
   const cardAnim  = fadeUp
+
   return (
     <section id="stack" className="section-padding bg-bg-secondary border-y border-border">
       <div className="max-container">
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -26,20 +28,16 @@ export default function Stack() {
           className="mb-12"
         >
           <p className="font-mono text-xs text-accent uppercase tracking-widest mb-4">
-            Stack y especialidades
+            {t.stack.label}
           </p>
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <h2 className="text-3xl sm:text-4xl font-bold text-text-primary leading-tight">
-              Tecnologías por dominio
+              {t.stack.heading}
             </h2>
-            <p className="text-text-secondary text-sm max-w-sm">
-              Tecnologías y prácticas con las que diseño, integro y opero soluciones
-              cloud modernas.
-            </p>
+            <p className="text-text-secondary text-sm max-w-sm">{t.stack.desc}</p>
           </div>
         </motion.div>
 
-        {/* Grid */}
         <motion.div
           variants={container}
           initial="hidden"
@@ -56,17 +54,15 @@ export default function Stack() {
                 whileHover={cardHover}
                 className="card-base group flex flex-col gap-4 hover:border-accent/30 hover:shadow-lg hover:shadow-accent/5 transition-all duration-200"
               >
-                {/* Category header */}
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-md bg-accent/10 border border-accent/20 flex items-center justify-center flex-shrink-0 group-hover:bg-accent/15 transition-colors">
                     <Icon size={16} className="text-accent" />
                   </div>
                   <h3 className="font-semibold text-text-primary text-sm">
-                    {cat.label}
+                    {cat.label[lang]}
                   </h3>
                 </div>
 
-                {/* Tech items */}
                 <div className="flex flex-wrap gap-1.5">
                   {cat.items.map((tech) => (
                     <span

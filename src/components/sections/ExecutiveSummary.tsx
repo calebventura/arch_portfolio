@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import Badge from '../ui/Badge'
+import { useLanguage } from '../../context/LanguageContext'
 
 const HIGHLIGHTS = [
   'AWS', 'Microservices', 'Distributed Systems',
@@ -17,6 +18,8 @@ const pill = {
 }
 
 export default function ExecutiveSummary() {
+  const { t } = useLanguage()
+
   return (
     <section id="summary" className="section-padding bg-bg-secondary border-y border-border">
       <div className="max-container">
@@ -27,23 +30,15 @@ export default function ExecutiveSummary() {
           transition={{ duration: 0.5, ease: 'easeOut' }}
           className="max-w-3xl mx-auto text-center"
         >
-          {/* Label */}
           <p className="font-mono text-xs text-accent uppercase tracking-widest mb-6">
-            En qué me especializo
+            {t.summary.label}
           </p>
 
-          {/* Main paragraph */}
           <p className="text-text-secondary text-lg sm:text-xl leading-relaxed mb-10">
-            Ingeniero orientado al diseño de soluciones cloud y backend escalable,
-            con experiencia construyendo arquitecturas de microservicios, integraciones
-            distribuidas y plataformas sobre AWS. Combina criterio técnico, visión de
-            arquitectura y enfoque pragmático para llevar{' '}
-            <span className="text-text-primary font-medium">
-              necesidades de negocio a sistemas mantenibles, seguros y evolutivos.
-            </span>
+            {t.summary.text}{' '}
+            <span className="text-text-primary font-medium">{t.summary.highlight}</span>
           </p>
 
-          {/* Technology pills */}
           <motion.div
             variants={container}
             initial="hidden"

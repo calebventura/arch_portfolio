@@ -2,38 +2,19 @@ import { motion } from 'framer-motion'
 import { Cloud, Layers, GitMerge, Zap } from 'lucide-react'
 import Card from '../ui/Card'
 import { useAnimation } from '../../hooks/useAnimation'
+import { useLanguage } from '../../context/LanguageContext'
 
-const FOCUS_AREAS = [
-  {
-    icon:  Cloud,
-    title: 'Arquitectura cloud-native',
-    desc:  'Plataformas escalables sobre AWS diseñadas con criterio, no por template. Cada servicio gestionado elegido por razón técnica.',
-  },
-  {
-    icon:  Layers,
-    title: 'Diseño de microservicios',
-    desc:  'Servicios con responsabilidad clara, contratos bien definidos y capacidad de evolucionar de forma independiente.',
-  },
-  {
-    icon:  GitMerge,
-    title: 'Integración entre servicios',
-    desc:  'Comunicación asíncrona, APIs robustas y patrones de integración que mantienen los dominios desacoplados.',
-  },
-  {
-    icon:  Zap,
-    title: 'Enfoque pragmático',
-    desc:  'Complejidad justa para el problema real. Sin sobreingeniería ni arquitecturas que el equipo no puede operar.',
-  },
-] as const
+const ICONS = [Cloud, Layers, GitMerge, Zap]
 
 export default function About() {
   const { fadeUp, staggerContainer, viewport } = useAnimation()
+  const { t } = useLanguage()
   const container = staggerContainer(0.1)
   const cardAnim  = fadeUp
+
   return (
     <section id="about" className="section-padding">
       <div className="max-container">
-        {/* Section label */}
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -41,10 +22,9 @@ export default function About() {
           transition={{ duration: 0.4 }}
           className="font-mono text-xs text-accent uppercase tracking-widest mb-4"
         >
-          Sobre mí
+          {t.about.label}
         </motion.p>
 
-        {/* Two-column layout: paragraph + cards */}
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           {/* Left — paragraph */}
           <motion.div
@@ -54,29 +34,19 @@ export default function About() {
             transition={{ duration: 0.5, ease: 'easeOut' }}
           >
             <h2 className="text-3xl sm:text-4xl font-bold text-text-primary mb-6 leading-tight">
-              Arquitectura como{' '}
-              <span className="text-gradient">herramienta de negocio</span>
+              {t.about.heading}{' '}
+              <span className="text-gradient">{t.about.headingGradient}</span>
             </h2>
 
-            <p className="text-text-secondary leading-relaxed mb-5">
-              Trabajo en la intersección entre arquitectura cloud, backend y sistemas
-              distribuidos. Mi foco está en diseñar soluciones que escalen
-              correctamente, se mantengan con el tiempo y resuelvan problemas reales
-              de negocio sin caer en sobreingeniería.
-            </p>
-
-            <p className="text-text-secondary leading-relaxed mb-5">
-              Cada decisión arquitectónica parte de una pregunta concreta: ¿qué
-              necesita el sistema hoy y cómo puede evolucionar mañana? La respuesta
-              siempre considera restricciones reales — equipos, presupuesto, tiempo y
-              carga operacional.
-            </p>
+            <p className="text-text-secondary leading-relaxed mb-5">{t.about.p1}</p>
+            <p className="text-text-secondary leading-relaxed mb-5">{t.about.p2}</p>
 
             <p className="text-text-secondary leading-relaxed">
-              Con experiencia en sectores de{' '}
-              <span className="text-text-primary">seguros</span> y{' '}
-              <span className="text-text-primary">telecomunicaciones</span>, donde la
-              disponibilidad, el compliance y la estabilidad no son opcionales.
+              {t.about.p3Prefix}{' '}
+              <span className="text-text-primary">{t.about.p3Sector1}</span>
+              {t.about.p3Mid}
+              <span className="text-text-primary">{t.about.p3Sector2}</span>
+              {t.about.p3Suffix}
             </p>
           </motion.div>
 
@@ -88,21 +58,20 @@ export default function About() {
             viewport={viewport}
             className="grid sm:grid-cols-2 gap-4"
           >
-            {FOCUS_AREAS.map(({ icon: Icon, title, desc }) => (
-              <motion.div key={title} variants={cardAnim}>
-                <Card className="h-full flex flex-col gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center flex-shrink-0">
-                    <Icon size={18} className="text-accent" />
-                  </div>
-                  <h3 className="font-semibold text-text-primary text-sm leading-snug">
-                    {title}
-                  </h3>
-                  <p className="text-text-secondary text-sm leading-relaxed">
-                    {desc}
-                  </p>
-                </Card>
-              </motion.div>
-            ))}
+            {t.about.focus.map(({ title, desc }, i) => {
+              const Icon = ICONS[i]
+              return (
+                <motion.div key={title} variants={cardAnim}>
+                  <Card className="h-full flex flex-col gap-3">
+                    <div className="w-9 h-9 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center flex-shrink-0">
+                      <Icon size={18} className="text-accent" />
+                    </div>
+                    <h3 className="font-semibold text-text-primary text-sm leading-snug">{title}</h3>
+                    <p className="text-text-secondary text-sm leading-relaxed">{desc}</p>
+                  </Card>
+                </motion.div>
+              )
+            })}
           </motion.div>
         </div>
       </div>

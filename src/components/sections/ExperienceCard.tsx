@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion'
 import { Building2, Calendar, CheckCircle2, ExternalLink } from 'lucide-react'
-import type { Experience } from '../../data/experience'
+import type { Experience, SectorKey } from '../../data/experience'
+import { useLanguage } from '../../context/LanguageContext'
 
-const SECTOR_STYLES: Record<string, string> = {
-  Seguros:           'bg-blue-500/10 border-blue-500/30 text-blue-400',
-  Telecomunicaciones:'bg-violet-500/10 border-violet-500/30 text-violet-400',
-  Enterprise:        'bg-emerald-500/10 border-emerald-500/30 text-emerald-400',
+const SECTOR_STYLES: Record<SectorKey, string> = {
+  insurance: 'bg-blue-500/10 border-blue-500/30 text-blue-400',
+  telco:     'bg-violet-500/10 border-violet-500/30 text-violet-400',
+  enterprise:'bg-emerald-500/10 border-emerald-500/30 text-emerald-400',
 }
 
 interface ExperienceCardProps {
@@ -15,7 +16,15 @@ interface ExperienceCardProps {
 }
 
 export default function ExperienceCard({ experience, index, isLast }: ExperienceCardProps) {
-  const sectorStyle = SECTOR_STYLES[experience.sector] ?? SECTOR_STYLES.Enterprise
+  const { lang, t }  = useLanguage()
+  const bullets      = experience.content[lang].bullets
+  const sectorStyle  = SECTOR_STYLES[experience.sectorKey]
+
+  const sectorLabel: Record<SectorKey, string> = {
+    insurance: t.experience.sectorInsurance,
+    telco:     t.experience.sectorTelco,
+    enterprise:t.experience.sectorEnterprise,
+  }
 
   return (
     <motion.div
@@ -27,9 +36,7 @@ export default function ExperienceCard({ experience, index, isLast }: Experience
     >
       {/* Timeline spine */}
       <div className="flex flex-col items-center flex-shrink-0">
-        {/* Dot */}
         <div className="w-3 h-3 rounded-full bg-accent border-2 border-bg-primary ring-2 ring-accent/30 mt-1.5 z-10" />
-        {/* Vertical line */}
         {!isLast && (
           <div className="w-px flex-1 bg-gradient-to-b from-accent/40 to-border mt-2" />
         )}
@@ -37,15 +44,11 @@ export default function ExperienceCard({ experience, index, isLast }: Experience
 
       {/* Content */}
       <div className={`flex flex-col gap-5 ${isLast ? 'pb-0' : 'pb-12'} flex-1`}>
-        {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
           <div className="flex flex-col gap-2">
-            {/* Role */}
             <h3 className="font-semibold text-text-primary text-base leading-snug">
               {experience.role}
             </h3>
-
-            {/* Company + client */}
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="flex items-center gap-1.5 text-text-secondary text-sm">
                 <Building2 size={13} />
@@ -56,39 +59,33 @@ export default function ExperienceCard({ experience, index, isLast }: Experience
                   <span className="text-border text-xs">→</span>
                   <span className="flex items-center gap-1 text-accent text-sm font-medium">
                     <ExternalLink size={11} />
-                    Cliente: {experience.client}
+                    {t.experience.clientLabel}: {experience.client}
                   </span>
                 </>
               )}
             </div>
           </div>
 
-          {/* Period + sector */}
           <div className="flex flex-col items-start sm:items-end gap-2 flex-shrink-0">
             <span className="flex items-center gap-1.5 font-mono text-xs text-text-secondary">
               <Calendar size={12} />
               {experience.period}
             </span>
             <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full border font-mono text-xs font-medium ${sectorStyle}`}>
-              {experience.sector}
+              {sectorLabel[experience.sectorKey]}
             </span>
           </div>
         </div>
 
-        {/* Bullets */}
         <ul className="flex flex-col gap-2.5">
-          {experience.bullets.map((bullet) => (
-            <li key={bullet} className="flex gap-3 text-sm text-text-secondary leading-relaxed">
-              <CheckCircle2
-                size={15}
-                className="text-accent/60 flex-shrink-0 mt-0.5"
-              />
+          {bullets.map((bullet, i) => (
+            <li key={i} className="flex gap-3 text-sm text-text-secondary leading-relaxed">
+              <CheckCircle2 size={15} className="text-accent/60 flex-shrink-0 mt-0.5" />
               <span>{bullet}</span>
             </li>
           ))}
         </ul>
 
-        {/* Tech tags */}
         <div className="flex flex-wrap gap-1.5">
           {experience.tags.map((tag) => (
             <span

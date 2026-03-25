@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronDown, AlertCircle, Lightbulb, CheckCircle2, Layers } from 'lucide-react'
 import type { Project } from '../../data/projects'
+import { useLanguage } from '../../context/LanguageContext'
 
 const DOMAIN_STYLES: Record<string, string> = {
   accent:  'bg-accent/10 border-accent/30 text-accent',
@@ -10,12 +11,6 @@ const DOMAIN_STYLES: Record<string, string> = {
   purple:  'bg-violet-500/10 border-violet-500/30 text-violet-400',
 }
 
-const FIELD_ICONS = {
-  context:  { icon: AlertCircle,   label: 'Contexto',  color: 'text-text-secondary' },
-  decision: { icon: Lightbulb,     label: 'Decisión',  color: 'text-accent' },
-  result:   { icon: CheckCircle2,  label: 'Resultado', color: 'text-accent-success' },
-} as const
-
 interface ProjectCardProps {
   project: Project
   index: number
@@ -23,7 +18,15 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project, index }: ProjectCardProps) {
   const [expanded, setExpanded] = useState(false)
-  const domainStyle = DOMAIN_STYLES[project.domainColor] ?? DOMAIN_STYLES.accent
+  const { lang, t }  = useLanguage()
+  const c            = project.content[lang]
+  const domainStyle  = DOMAIN_STYLES[project.domainColor] ?? DOMAIN_STYLES.accent
+
+  const FIELD_ICONS = [
+    { key: 'context'  as const, icon: AlertCircle,  label: t.projects.fieldContext,  color: 'text-text-secondary', text: c.context  },
+    { key: 'decision' as const, icon: Lightbulb,    label: t.projects.fieldDecision, color: 'text-accent',         text: c.decision },
+    { key: 'result'   as const, icon: CheckCircle2, label: t.projects.fieldResult,   color: 'text-accent-success', text: c.result   },
+  ]
 
   return (
     <motion.article
@@ -35,35 +38,29 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         expanded ? 'border-accent/40 shadow-lg shadow-accent/5' : 'hover:border-border/80'
       }`}
     >
-      {/* Header — always visible */}
+      {/* Header */}
       <button
         onClick={() => setExpanded((v) => !v)}
         className="flex items-start justify-between gap-4 text-left w-full group"
         aria-expanded={expanded}
       >
         <div className="flex flex-col gap-3 flex-1">
-          {/* Domain badge */}
-          <span
-            className={`self-start inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border font-mono text-xs font-medium ${domainStyle}`}
-          >
+          <span className={`self-start inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border font-mono text-xs font-medium ${domainStyle}`}>
             <Layers size={11} />
             {project.domain}
           </span>
 
-          {/* Title */}
           <h3 className="font-semibold text-text-primary text-base leading-snug group-hover:text-accent transition-colors">
-            {project.title}
+            {c.title}
           </h3>
 
-          {/* Challenge preview — visible when collapsed */}
           {!expanded && (
             <p className="text-text-secondary text-sm leading-relaxed line-clamp-2">
-              {project.challenge}
+              {c.challenge}
             </p>
           )}
         </div>
 
-        {/* Expand toggle */}
         <motion.div
           animate={{ rotate: expanded ? 180 : 0 }}
           transition={{ duration: 0.25 }}
@@ -85,32 +82,19 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             className="overflow-hidden"
           >
             <div className="flex flex-col gap-5 pt-5 mt-5 border-t border-border">
-
-              {/* Context / Challenge / Decision / Result */}
-              {(
-                [
-                  { key: 'context',  text: project.context },
-                  { key: 'decision', text: project.decision },
-                  { key: 'result',   text: project.result },
-                ] as const
-              ).map(({ key, text }) => {
-                const { icon: Icon, label, color } = FIELD_ICONS[key]
-                return (
-                  <div key={key} className="flex gap-3">
-                    <div className="flex-shrink-0 mt-0.5">
-                      <Icon size={16} className={color} />
-                    </div>
-                    <div>
-                      <p className={`font-mono text-xs font-medium uppercase tracking-wide mb-1 ${color}`}>
-                        {label}
-                      </p>
-                      <p className="text-text-secondary text-sm leading-relaxed">
-                        {text}
-                      </p>
-                    </div>
+              {FIELD_ICONS.map(({ key, icon: Icon, label, color, text }) => (
+                <div key={key} className="flex gap-3">
+                  <div className="flex-shrink-0 mt-0.5">
+                    <Icon size={16} className={color} />
                   </div>
-                )
-              })}
+                  <div>
+                    <p className={`font-mono text-xs font-medium uppercase tracking-wide mb-1 ${color}`}>
+                      {label}
+                    </p>
+                    <p className="text-text-secondary text-sm leading-relaxed">{text}</p>
+                  </div>
+                </div>
+              ))}
 
               {/* Stack */}
               <div className="flex gap-3">
@@ -133,7 +117,6 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                   </div>
                 </div>
               </div>
-
             </div>
           </motion.div>
         )}

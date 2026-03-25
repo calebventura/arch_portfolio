@@ -2,22 +2,38 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { useScrollSpy } from '../../hooks/useScrollSpy'
+import { useLanguage } from '../../context/LanguageContext'
 import Button from '../ui/Button'
-
-const NAV_LINKS = [
-  { label: 'Sobre mí',    href: '#about' },
-  { label: 'Stack',       href: '#stack' },
-  { label: 'Proyectos',   href: '#projects' },
-  { label: 'Principios',  href: '#principles' },
-  { label: 'Experiencia', href: '#experience' },
-] as const
 
 const SECTION_IDS = ['hero', 'about', 'stack', 'projects', 'principles', 'experience', 'contact']
 
+function LangToggle({ lang, onClick }: { lang: 'es' | 'en'; onClick: () => void }) {
+  return (
+    <button
+      onClick={onClick}
+      aria-label="Toggle language"
+      className="flex items-center gap-1 font-mono text-xs px-2 py-1 rounded border border-border hover:border-accent/50 transition-colors"
+    >
+      <span className={lang === 'es' ? 'text-text-primary' : 'text-text-secondary'}>ES</span>
+      <span className="text-border">/</span>
+      <span className={lang === 'en' ? 'text-text-primary' : 'text-text-secondary'}>EN</span>
+    </button>
+  )
+}
+
 export default function Navbar() {
-  const [scrolled, setScrolled]     = useState(false)
-  const [menuOpen, setMenuOpen]     = useState(false)
-  const activeId                    = useScrollSpy(SECTION_IDS)
+  const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const activeId                = useScrollSpy(SECTION_IDS)
+  const { lang, t, toggleLang } = useLanguage()
+
+  const NAV_LINKS = [
+    { label: t.nav.about,      href: '#about' },
+    { label: t.nav.stack,      href: '#stack' },
+    { label: t.nav.projects,   href: '#projects' },
+    { label: t.nav.principles, href: '#principles' },
+    { label: t.nav.experience, href: '#experience' },
+  ] as const
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -25,7 +41,6 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
@@ -50,7 +65,7 @@ export default function Navbar() {
         }`}
       >
         <div className="max-container flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
-          {/* Logo / Name */}
+          {/* Logo */}
           <a
             href="#hero"
             onClick={(e) => { e.preventDefault(); handleNavClick('#hero') }}
@@ -70,9 +85,7 @@ export default function Navbar() {
                   href={href}
                   onClick={(e) => { e.preventDefault(); handleNavClick(href) }}
                   className={`relative px-3 py-1.5 text-sm rounded-md transition-colors duration-200 ${
-                    isActive
-                      ? 'text-text-primary'
-                      : 'text-text-secondary hover:text-text-primary'
+                    isActive ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary'
                   }`}
                 >
                   {isActive && (
@@ -88,8 +101,9 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Desktop CTA */}
-          <div className="hidden md:block">
+          {/* Desktop: lang toggle + CTA */}
+          <div className="hidden md:flex items-center gap-3">
+            <LangToggle lang={lang} onClick={toggleLang} />
             <Button
               as="a"
               href="#contact"
@@ -97,7 +111,7 @@ export default function Navbar() {
               size="sm"
               onClick={(e) => { e.preventDefault(); handleNavClick('#contact') }}
             >
-              Contactar
+              {t.nav.contact}
             </Button>
           </div>
 
@@ -112,7 +126,7 @@ export default function Navbar() {
         </div>
       </motion.header>
 
-      {/* Mobile menu overlay */}
+      {/* Mobile menu */}
       <AnimatePresence>
         {menuOpen && (
           <>
@@ -137,13 +151,16 @@ export default function Navbar() {
                 <span className="font-semibold text-text-primary text-sm">
                   Caleb<span className="text-accent">.</span>
                 </span>
-                <button
-                  onClick={() => setMenuOpen(false)}
-                  className="p-2 text-text-secondary hover:text-text-primary transition-colors"
-                  aria-label="Cerrar menú"
-                >
-                  <X size={20} />
-                </button>
+                <div className="flex items-center gap-3">
+                  <LangToggle lang={lang} onClick={toggleLang} />
+                  <button
+                    onClick={() => setMenuOpen(false)}
+                    className="p-2 text-text-secondary hover:text-text-primary transition-colors"
+                    aria-label="Cerrar menú"
+                  >
+                    <X size={20} />
+                  </button>
+                </div>
               </div>
 
               <nav aria-label="Navegación móvil" className="flex flex-col gap-1 p-4 flex-1">
@@ -176,7 +193,7 @@ export default function Navbar() {
                   className="w-full justify-center"
                   onClick={(e) => { e.preventDefault(); handleNavClick('#contact') }}
                 >
-                  Contactar
+                  {t.nav.contact}
                 </Button>
               </div>
             </motion.div>

@@ -2,52 +2,28 @@ import { motion } from 'framer-motion'
 import { Cloud, Layers, Building2, ShieldCheck } from 'lucide-react'
 import SectionHeader from '../ui/SectionHeader'
 import { useAnimation } from '../../hooks/useAnimation'
-
-const METRICS = [
-  {
-    value: '4+',
-    unit:  'años',
-    label: 'diseñando en AWS y cloud-native',
-    icon:  Cloud,
-  },
-  {
-    value: '2',
-    unit:  'sectores',
-    label: 'enterprise: seguros y telecomunicaciones',
-    icon:  Building2,
-  },
-  {
-    value: '7',
-    unit:  'dominios',
-    label: 'de stack cloud cubiertos',
-    icon:  Layers,
-  },
-  {
-    value: '4',
-    unit:  'casos',
-    label: 'de arquitectura en producción',
-    icon:  ShieldCheck,
-  },
-] as const
-
-const AFFIRMATIONS = [
-  'Sistemas distribuidos en producción con alta disponibilidad.',
-  'Integraciones asíncronas y procesamiento desacoplado a escala.',
-  'Arquitectura cloud-native alineada al Well-Architected Framework.',
-  'Plataformas empresariales con compliance y estabilidad no negociables.',
-] as const
+import { useLanguage } from '../../context/LanguageContext'
 
 export default function Impact() {
   const { fadeUp, staggerContainer, cardHover, viewport } = useAnimation()
+  const { t } = useLanguage()
   const container = staggerContainer(0.1)
   const cardAnim  = fadeUp
+
+  const METRICS = [
+    { value: '4+', unit: t.impact.metricYearsUnit,   label: t.impact.metricYearsLabel,   icon: Cloud     },
+    { value: '2',  unit: t.impact.metricSectorsUnit,  label: t.impact.metricSectorsLabel,  icon: Building2 },
+    { value: '7',  unit: t.impact.metricDomainsUnit,  label: t.impact.metricDomainsLabel,  icon: Layers    },
+    { value: '4',  unit: t.impact.metricCasesUnit,    label: t.impact.metricCasesLabel,    icon: ShieldCheck },
+  ]
+
   return (
     <section id="impact" className="section-padding bg-bg-secondary border-t border-border">
       <div className="max-container">
         <SectionHeader
-          label="Validación profesional"
-          title={<>Experiencia que <span className="text-gradient">habla sola</span></>}
-          description="Sin barras de porcentaje ni certificaciones genéricas. Contexto real de trabajo."
+          label={t.impact.label}
+          title={<>{t.impact.heading} <span className="text-gradient">{t.impact.headingGradient}</span></>}
+          description={t.impact.desc}
         />
 
         {/* Metrics grid */}
@@ -70,14 +46,10 @@ export default function Impact() {
               </div>
               <div>
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-3xl sm:text-4xl font-bold font-mono text-text-primary">
-                    {value}
-                  </span>
+                  <span className="text-3xl sm:text-4xl font-bold font-mono text-text-primary">{value}</span>
                   <span className="text-sm font-mono text-accent">{unit}</span>
                 </div>
-                <p className="text-text-secondary text-xs leading-relaxed mt-1">
-                  {label}
-                </p>
+                <p className="text-text-secondary text-xs leading-relaxed mt-1">{label}</p>
               </div>
             </motion.div>
           ))}
@@ -91,7 +63,7 @@ export default function Impact() {
           transition={{ duration: 0.4 }}
           className="grid sm:grid-cols-2 gap-3"
         >
-          {AFFIRMATIONS.map((text, i) => (
+          {t.impact.affirmations.map((text, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, x: -8 }}

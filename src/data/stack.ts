@@ -1,6 +1,6 @@
 export interface StackCategory {
   id: string
-  label: string
+  label: { es: string; en: string }
   icon: string
   items: string[]
 }
@@ -8,43 +8,43 @@ export interface StackCategory {
 export const stackCategories: StackCategory[] = [
   {
     id: 'cloud',
-    label: 'Cloud',
+    label: { es: 'Cloud', en: 'Cloud' },
     icon: 'Cloud',
     items: ['AWS', 'EC2', 'Lambda', 'ECS', 'Fargate', 'S3', 'RDS', 'DynamoDB', 'CloudWatch'],
   },
   {
     id: 'backend',
-    label: 'Backend',
+    label: { es: 'Backend', en: 'Backend' },
     icon: 'Code2',
     items: ['Node.js', 'TypeScript', 'Java', 'Python'],
   },
   {
     id: 'architecture',
-    label: 'Arquitectura',
+    label: { es: 'Arquitectura', en: 'Architecture' },
     icon: 'Network',
     items: ['Microservices', 'Distributed Systems', 'Event-Driven', 'Serverless'],
   },
   {
     id: 'data',
-    label: 'Data',
+    label: { es: 'Data', en: 'Data' },
     icon: 'Database',
     items: ['PostgreSQL', 'MySQL', 'DynamoDB', 'Redis'],
   },
   {
     id: 'containers',
-    label: 'Containers & Orchestration',
+    label: { es: 'Containers & Orchestration', en: 'Containers & Orchestration' },
     icon: 'Box',
     items: ['Docker', 'ECS', 'Fargate', 'EKS', 'Kubernetes'],
   },
   {
     id: 'integration',
-    label: 'Integration',
+    label: { es: 'Integration', en: 'Integration' },
     icon: 'GitBranch',
     items: ['API Gateway', 'SQS', 'SNS', 'EventBridge', 'REST', 'GraphQL'],
   },
   {
     id: 'practices',
-    label: 'Practices',
+    label: { es: 'Practices', en: 'Practices' },
     icon: 'ShieldCheck',
     items: ['Well-Architected', 'CI/CD', 'IaC (CDK/Terraform)', 'Observability', 'Security by Design'],
   },
