@@ -42,7 +42,8 @@ export default function Hero() {
       />
 
       <div className="relative z-10 max-container w-full px-4 sm:px-6 lg:px-8 py-20">
-        <motion.div variants={container} initial="hidden" animate="show" className="max-w-3xl">
+        <motion.div variants={container} initial="hidden" animate="show" className="grid lg:grid-cols-[1fr_auto] gap-16 items-center">
+        <div className="max-w-2xl">
 
           {/* Specialty badges */}
           <motion.div variants={item} className="flex flex-wrap gap-2 mb-8">
@@ -122,6 +123,22 @@ export default function Hero() {
                 <p className="text-xs text-text-secondary mt-0.5 leading-tight">{label}</p>
               </div>
             ))}
+          </motion.div>
+
+        </div>
+
+          {/* Profile photo — desktop only */}
+          <motion.div variants={item} className="hidden lg:flex justify-center items-center">
+            <div className="relative">
+              <div className="w-52 h-52 rounded-full overflow-hidden border-2 border-accent/40 ring-4 ring-accent/10 shadow-2xl shadow-accent/10">
+                <img
+                  src="/photo.webp"
+                  alt="Caleb Ventura"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="absolute inset-0 rounded-full bg-accent/5 blur-2xl -z-10 scale-110" aria-hidden="true" />
+            </div>
           </motion.div>
 
         </motion.div>

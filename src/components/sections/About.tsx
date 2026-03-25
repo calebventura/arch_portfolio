@@ -25,13 +25,30 @@ export default function About() {
           {t.about.label}
         </motion.p>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          {/* Left — paragraph */}
+        <div className="grid lg:grid-cols-[auto_1fr_1fr] gap-10 lg:gap-14 items-start">
+          {/* Photo */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={viewport}
             transition={{ duration: 0.5, ease: 'easeOut' }}
+            className="flex justify-center lg:justify-start"
+          >
+            <div className="w-44 h-44 lg:w-52 lg:h-52 rounded-2xl overflow-hidden border border-border/60 shadow-lg shadow-black/20 flex-shrink-0">
+              <img
+                src="/photo.webp"
+                alt="Caleb Ventura"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </motion.div>
+
+          {/* Text */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={viewport}
+            transition={{ duration: 0.5, ease: 'easeOut', delay: 0.1 }}
           >
             <h2 className="text-3xl sm:text-4xl font-bold text-text-primary mb-6 leading-tight">
               {t.about.heading}{' '}
@@ -50,7 +67,7 @@ export default function About() {
             </p>
           </motion.div>
 
-          {/* Right — focus area cards */}
+          {/* Focus area cards */}
           <motion.div
             variants={container}
             initial="hidden"

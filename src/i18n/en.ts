@@ -115,6 +115,6 @@ export const en = {
   },
   footer: {
     role:      'Cloud Solutions Architect · Microservices Engineer',
-    copyright: 'Designed with architectural purpose',
+    copyright: 'CMVV',
   },
 } satisfies Translations

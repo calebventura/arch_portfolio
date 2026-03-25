@@ -4,19 +4,33 @@ import { Menu, X } from 'lucide-react'
 import { useScrollSpy } from '../../hooks/useScrollSpy'
 import { useLanguage } from '../../context/LanguageContext'
 import Button from '../ui/Button'
+import { FlagES, FlagEN } from '../ui/FlagIcons'
 
 const SECTION_IDS = ['hero', 'about', 'stack', 'projects', 'principles', 'experience', 'contact']
 
 function LangToggle({ lang, onClick }: { lang: 'es' | 'en'; onClick: () => void }) {
+  const next = lang === 'es' ? 'en' : 'es'
   return (
     <button
       onClick={onClick}
-      aria-label="Toggle language"
-      className="flex items-center gap-1 font-mono text-xs px-2 py-1 rounded border border-border hover:border-accent/50 transition-colors"
+      aria-label={`Cambiar idioma a ${next.toUpperCase()}`}
+      title={lang === 'es' ? 'Switch to English' : 'Cambiar a Español'}
+      className="group flex items-center gap-2 font-mono text-xs px-2.5 py-1.5 rounded-lg border border-border hover:border-accent/50 hover:bg-surface transition-all duration-200"
     >
-      <span className={lang === 'es' ? 'text-text-primary' : 'text-text-secondary'}>ES</span>
-      <span className="text-border">/</span>
-      <span className={lang === 'en' ? 'text-text-primary' : 'text-text-secondary'}>EN</span>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={lang}
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.8 }}
+          transition={{ duration: 0.15 }}
+          className="flex items-center gap-1.5"
+        >
+          {lang === 'es' ? <FlagES size={16} /> : <FlagEN size={16} />}
+          <span className="text-text-primary">{lang.toUpperCase()}</span>
+        </motion.span>
+      </AnimatePresence>
+      <span className="text-border group-hover:text-accent/50 transition-colors">↕</span>
     </button>
   )
 }
@@ -115,14 +129,17 @@ export default function Navbar() {
             </Button>
           </div>
 
-          {/* Mobile hamburger */}
-          <button
-            className="md:hidden p-2 text-text-secondary hover:text-text-primary transition-colors"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
-          >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          {/* Mobile: lang toggle + hamburger — always visible */}
+          <div className="md:hidden flex items-center gap-2">
+            <LangToggle lang={lang} onClick={toggleLang} />
+            <button
+              className="p-2 text-text-secondary hover:text-text-primary transition-colors"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+            >
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
       </motion.header>
 
@@ -151,16 +168,13 @@ export default function Navbar() {
                 <span className="font-semibold text-text-primary text-sm">
                   Caleb<span className="text-accent">.</span>
                 </span>
-                <div className="flex items-center gap-3">
-                  <LangToggle lang={lang} onClick={toggleLang} />
-                  <button
-                    onClick={() => setMenuOpen(false)}
-                    className="p-2 text-text-secondary hover:text-text-primary transition-colors"
-                    aria-label="Cerrar menú"
-                  >
-                    <X size={20} />
-                  </button>
-                </div>
+                <button
+                  onClick={() => setMenuOpen(false)}
+                  className="p-2 text-text-secondary hover:text-text-primary transition-colors"
+                  aria-label="Cerrar menú"
+                >
+                  <X size={20} />
+                </button>
               </div>
 
               <nav aria-label="Navegación móvil" className="flex flex-col gap-1 p-4 flex-1">

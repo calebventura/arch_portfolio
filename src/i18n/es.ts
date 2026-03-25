@@ -115,6 +115,6 @@ export const es = {
   },
   footer: {
     role:      'Cloud Solutions Architect · Microservices Engineer',
-    copyright: 'Diseñado con criterio de arquitectura',
+    copyright: 'CMVV',
   },
 } satisfies Translations

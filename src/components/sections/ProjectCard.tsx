@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronDown, AlertCircle, Lightbulb, CheckCircle2, Layers, ScanSearch, X } from 'lucide-react'
+import { ChevronDown, AlertCircle, Lightbulb, CheckCircle2, Layers, ScanSearch } from 'lucide-react'
 import type { Project } from '../../data/projects'
 import { useLanguage } from '../../context/LanguageContext'
+import DiagramModal from '../ui/DiagramModal'
 
 const DOMAIN_STYLES: Record<string, string> = {
   accent:  'bg-accent/10 border-accent/30 text-accent',
@@ -18,7 +19,7 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project, index }: ProjectCardProps) {
   const [expanded, setExpanded] = useState(false)
-  const [diagramOpen, setDiagramOpen] = useState(false)
+  const [modalOpen, setModalOpen] = useState(false)
   const { lang, t }  = useLanguage()
   const c            = project.content[lang]
   const domainStyle  = DOMAIN_STYLES[project.domainColor] ?? DOMAIN_STYLES.accent
@@ -99,40 +100,13 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 
               {/* Diagram */}
               {project.diagram && (
-                <div className="flex flex-col gap-3">
-                  <button
-                    onClick={() => setDiagramOpen((v) => !v)}
-                    className="self-start flex items-center gap-2 font-mono text-xs px-3 py-1.5 rounded-lg border border-accent/30 text-accent hover:bg-accent/10 transition-colors"
-                  >
-                    {diagramOpen ? (
-                      <><X size={13} /> Ocultar diagrama</>
-                    ) : (
-                      <><ScanSearch size={13} /> Ver diagrama</>
-                    )}
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {diagramOpen && (
-                      <motion.div
-                        key="diagram"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: 'easeInOut' }}
-                        className="overflow-hidden"
-                      >
-                        <div className="rounded-lg overflow-hidden border border-border bg-bg-primary">
-                          <img
-                            src={project.diagram}
-                            alt={`Architecture diagram — ${c.title}`}
-                            className="w-full h-auto"
-                            loading="lazy"
-                          />
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
+                <button
+                  onClick={() => setModalOpen(true)}
+                  className="self-start flex items-center gap-2 font-mono text-xs px-3 py-1.5 rounded-lg border border-accent/30 text-accent hover:bg-accent/10 transition-colors"
+                >
+                  <ScanSearch size={13} />
+                  Ver diagrama
+                </button>
               )}
 
               {/* Stack */}
@@ -160,6 +134,16 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Modal rendered outside the conditional block so it is always mounted */}
+      {project.diagram && (
+        <DiagramModal
+          open={modalOpen}
+          onClose={() => setModalOpen(false)}
+          src={project.diagram}
+          title={c.title}
+        />
+      )}
     </motion.article>
   )
 }
