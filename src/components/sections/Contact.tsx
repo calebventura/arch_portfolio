@@ -1,6 +1,13 @@
 import { motion } from 'framer-motion'
 import { Mail, Linkedin, Github, Download, ArrowRight } from 'lucide-react'
 import { useLanguage } from '../../context/LanguageContext'
+import { usePortfolio } from '../../context/PortfolioContext'
+import type { Lang } from '../../i18n/types'
+
+function getCvPath(portfolioType: 'arch' | 'back', lang: Lang): string {
+  if (portfolioType === 'arch') return `/cv-caleb-ventura-${lang}_arch.pdf`
+  return `/cv_caleb-ventura_${lang}_bk.pdf`
+}
 
 const VARIANT_STYLES = {
   primary:   'bg-accent hover:bg-accent-hover text-white shadow-lg shadow-accent/20',
@@ -10,12 +17,13 @@ const VARIANT_STYLES = {
 
 export default function Contact() {
   const { lang, t } = useLanguage()
+  const { portfolioType } = usePortfolio()
 
   const CONTACT_LINKS = [
     { labelKey: 'email'    as const, href: 'mailto:caleb.ventura.v@gmail.com',     icon: Mail,     variant: 'primary'   as const, external: false },
     { labelKey: 'linkedin' as const, href: 'https://www.linkedin.com/in/caleb-ventura', icon: Linkedin, variant: 'secondary' as const, external: true  },
     { labelKey: 'github'   as const, href: 'https://github.com/calebventura',      icon: Github,   variant: 'secondary' as const, external: true  },
-    { labelKey: 'cv'       as const, href: `/cv-caleb-ventura-${lang}.pdf`,        icon: Download, variant: 'ghost'     as const, external: false },
+    { labelKey: 'cv'       as const, href: getCvPath(portfolioType, lang),          icon: Download, variant: 'ghost'     as const, external: false },
   ]
 
   return (

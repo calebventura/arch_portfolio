@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion'
-import { projects } from '../../data/projects'
 import ProjectCard from './ProjectCard'
 import SectionHeader from '../ui/SectionHeader'
 import { useLanguage } from '../../context/LanguageContext'
+import { usePortfolio } from '../../context/PortfolioContext'
 
 export default function Projects() {
   const { t } = useLanguage()
+  const { projects } = usePortfolio()
 
   return (
     <section id="projects" className="section-padding">

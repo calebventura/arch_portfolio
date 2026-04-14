@@ -2,19 +2,22 @@ import { motion } from 'framer-motion'
 import {
   RefreshCw, Unlink, TrendingUp,
   Eye, Shield, Target, Minimize2,
+  Layers, Code2, Database,
 } from 'lucide-react'
-import { principles } from '../../data/principles'
 import SectionHeader from '../ui/SectionHeader'
 import { useAnimation } from '../../hooks/useAnimation'
 import { useLanguage } from '../../context/LanguageContext'
+import { usePortfolio } from '../../context/PortfolioContext'
 
 const ICON_MAP: Record<string, React.ElementType> = {
   RefreshCw, Unlink, TrendingUp, Eye, Shield, Target, Minimize2,
+  Layers, Code2, Database,
 }
 
 export default function Principles() {
   const { fadeUp, staggerContainer, cardHover, viewport } = useAnimation()
   const { lang, t } = useLanguage()
+  const { principles } = usePortfolio()
   const container = staggerContainer(0.08)
   const cardAnim  = fadeUp
 

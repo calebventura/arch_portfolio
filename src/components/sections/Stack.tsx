@@ -3,9 +3,9 @@ import {
   Cloud, Code2, Network, Database,
   Box, GitBranch, ShieldCheck,
 } from 'lucide-react'
-import { stackCategories } from '../../data/stack'
 import { useAnimation } from '../../hooks/useAnimation'
 import { useLanguage } from '../../context/LanguageContext'
+import { usePortfolio } from '../../context/PortfolioContext'
 
 const ICON_MAP: Record<string, React.ElementType> = {
   Cloud, Code2, Network, Database, Box, GitBranch, ShieldCheck,
@@ -14,6 +14,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
 export default function Stack() {
   const { fadeUp, staggerContainer, cardHover, viewport } = useAnimation()
   const { lang, t } = useLanguage()
+  const { stackCategories } = usePortfolio()
   const container = staggerContainer(0.07)
   const cardAnim  = fadeUp
 

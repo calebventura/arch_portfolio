@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { useScrollSpy } from '../../hooks/useScrollSpy'
 import { useLanguage } from '../../context/LanguageContext'
+import { usePortfolio } from '../../context/PortfolioContext'
 import Button from '../ui/Button'
 import { FlagES, FlagEN } from '../ui/FlagIcons'
 
@@ -40,6 +41,10 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const activeId                = useScrollSpy(SECTION_IDS)
   const { lang, t, toggleLang } = useLanguage()
+  const { portfolioType }       = usePortfolio()
+
+  const otherPath  = portfolioType === 'arch' ? '/back' : '/arch'
+  const otherLabel = portfolioType === 'arch' ? 'Backend' : 'Arch'
 
   const NAV_LINKS = [
     { label: t.nav.about,      href: '#about' },
@@ -79,14 +84,23 @@ export default function Navbar() {
         }`}
       >
         <div className="max-container flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
-          {/* Logo */}
-          <a
-            href="#hero"
-            onClick={(e) => { e.preventDefault(); handleNavClick('#hero') }}
-            className="font-semibold text-text-primary hover:text-accent transition-colors text-sm tracking-wide"
-          >
-            Caleb<span className="text-accent">.</span>
-          </a>
+          {/* Logo + portfolio switcher */}
+          <div className="flex items-center gap-2">
+            <a
+              href="#hero"
+              onClick={(e) => { e.preventDefault(); handleNavClick('#hero') }}
+              className="font-semibold text-text-primary hover:text-accent transition-colors text-sm tracking-wide"
+            >
+              Caleb<span className="text-accent">.</span>
+            </a>
+            <a
+              href={otherPath}
+              title={`Ver portafolio ${otherLabel}`}
+              className="font-mono text-xs px-1.5 py-0.5 rounded border border-border/60 text-text-secondary/50 hover:text-accent hover:border-accent/40 transition-all duration-200"
+            >
+              {otherLabel} →
+            </a>
+          </div>
 
           {/* Desktop nav */}
           <nav aria-label="Navegación principal" className="hidden md:flex items-center gap-1">
@@ -165,9 +179,18 @@ export default function Navbar() {
               className="fixed top-0 right-0 bottom-0 z-50 w-72 bg-bg-secondary border-l border-border flex flex-col md:hidden"
             >
               <div className="flex items-center justify-between h-16 px-6 border-b border-border">
-                <span className="font-semibold text-text-primary text-sm">
-                  Caleb<span className="text-accent">.</span>
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="font-semibold text-text-primary text-sm">
+                    Caleb<span className="text-accent">.</span>
+                  </span>
+                  <a
+                    href={otherPath}
+                    onClick={() => setMenuOpen(false)}
+                    className="font-mono text-xs px-1.5 py-0.5 rounded border border-border/60 text-text-secondary/50 hover:text-accent hover:border-accent/40 transition-all duration-200"
+                  >
+                    {otherLabel} →
+                  </a>
+                </div>
                 <button
                   onClick={() => setMenuOpen(false)}
                   className="p-2 text-text-secondary hover:text-text-primary transition-colors"

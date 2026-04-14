@@ -10,7 +10,12 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null)
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
+interface LanguageProviderProps {
+  children: ReactNode
+  translationsMap?: Record<Lang, Translations>
+}
+
+export function LanguageProvider({ children, translationsMap = translations }: LanguageProviderProps) {
   const [lang, setLang] = useState<Lang>(() => {
     try {
       const stored = localStorage.getItem('lang')
@@ -27,7 +32,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const toggleLang = () => setLang((l) => (l === 'es' ? 'en' : 'es'))
 
   return (
-    <LanguageContext.Provider value={{ lang, t: translations[lang], toggleLang }}>
+    <LanguageContext.Provider value={{ lang, t: translationsMap[lang], toggleLang }}>
       {children}
     </LanguageContext.Provider>
   )

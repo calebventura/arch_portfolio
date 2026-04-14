@@ -4,6 +4,13 @@ import GridBackground from '../ui/GridBackground'
 import Button from '../ui/Button'
 import { useAnimation } from '../../hooks/useAnimation'
 import { useLanguage } from '../../context/LanguageContext'
+import { usePortfolio } from '../../context/PortfolioContext'
+import type { Lang } from '../../i18n/types'
+
+function getCvPath(portfolioType: 'arch' | 'back', lang: Lang): string {
+  if (portfolioType === 'arch') return `/cv-caleb-ventura-${lang}_arch.pdf`
+  return `/cv_caleb-ventura_${lang}_bk.pdf`
+}
 
 function scrollTo(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -12,6 +19,7 @@ function scrollTo(id: string) {
 export default function Hero() {
   const { staggerContainer, fadeUp } = useAnimation()
   const { lang, t } = useLanguage()
+  const { portfolioType } = usePortfolio()
   const container = staggerContainer(0.1, 0.1)
   const item      = fadeUp
 
@@ -22,11 +30,13 @@ export default function Hero() {
   ]
 
   const METRICS = [
-    { value: '4+',          label: t.hero.metricYearsLabel,     unit: t.hero.metricYearsUnit },
-    { value: 'AWS',         label: t.hero.metricCloudLabel,     unit: null },
-    { value: 'Enterprise',  label: t.hero.metricPlatformsLabel, unit: null },
-    { value: 'Microservices', label: t.hero.metricSpecialtyLabel, unit: null },
+    { value: t.hero.metricYearsValue,     label: t.hero.metricYearsLabel,     unit: t.hero.metricYearsUnit },
+    { value: t.hero.metricCloudValue,     label: t.hero.metricCloudLabel,     unit: null },
+    { value: t.hero.metricPlatformsValue, label: t.hero.metricPlatformsLabel, unit: null },
+    { value: t.hero.metricSpecialtyValue, label: t.hero.metricSpecialtyLabel, unit: null },
   ]
+
+  const cvPath = getCvPath(portfolioType, lang)
 
   return (
     <section
@@ -101,7 +111,7 @@ export default function Hero() {
               <Mail size={16} />
               {t.hero.ctaContact}
             </Button>
-            <Button as="a" href={`/cv-caleb-ventura-${lang}.pdf`} variant="ghost" size="lg">
+            <Button as="a" href={cvPath} variant="ghost" size="lg">
               <Download size={16} />
               {t.hero.ctaCv}
             </Button>

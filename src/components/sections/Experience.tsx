@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion'
-import { experiences } from '../../data/experience'
 import ExperienceCard from './ExperienceCard'
 import SectionHeader from '../ui/SectionHeader'
 import { useLanguage } from '../../context/LanguageContext'
+import { usePortfolio } from '../../context/PortfolioContext'
 
 export default function Experience() {
   const { t } = useLanguage()
+  const { experiences } = usePortfolio()
 
   const SECTORS = [
     t.experience.sectorInsurance,
@@ -67,7 +68,7 @@ export default function Experience() {
             </div>
 
             <div className="card-base bg-accent/5 border-accent/20 flex flex-col gap-1 text-center">
-              <p className="text-3xl font-bold font-mono text-accent">4+</p>
+              <p className="text-3xl font-bold font-mono text-accent">{t.experience.yearsValue}</p>
               <p className="text-xs text-text-secondary">{t.experience.yearsLabel}</p>
             </div>
           </motion.aside>

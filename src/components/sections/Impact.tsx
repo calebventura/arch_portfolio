@@ -11,10 +11,10 @@ export default function Impact() {
   const cardAnim  = fadeUp
 
   const METRICS = [
-    { value: '4+', unit: t.impact.metricYearsUnit,   label: t.impact.metricYearsLabel,   icon: Cloud     },
-    { value: '2',  unit: t.impact.metricSectorsUnit,  label: t.impact.metricSectorsLabel,  icon: Building2 },
-    { value: '7',  unit: t.impact.metricDomainsUnit,  label: t.impact.metricDomainsLabel,  icon: Layers    },
-    { value: '4',  unit: t.impact.metricCasesUnit,    label: t.impact.metricCasesLabel,    icon: ShieldCheck },
+    { value: t.impact.metricYearsValue,   unit: t.impact.metricYearsUnit,   label: t.impact.metricYearsLabel,   icon: Cloud     },
+    { value: t.impact.metricSectorsValue, unit: t.impact.metricSectorsUnit,  label: t.impact.metricSectorsLabel,  icon: Building2 },
+    { value: t.impact.metricDomainsValue, unit: t.impact.metricDomainsUnit,  label: t.impact.metricDomainsLabel,  icon: Layers    },
+    { value: t.impact.metricCasesValue,   unit: t.impact.metricCasesUnit,    label: t.impact.metricCasesLabel,    icon: ShieldCheck },
   ]
 
   return (

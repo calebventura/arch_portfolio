@@ -19,10 +19,14 @@ export interface Translations {
     ctaProjects: string
     ctaContact: string
     ctaCv: string
+    metricYearsValue: string
     metricYearsUnit: string
     metricYearsLabel: string
+    metricCloudValue: string
     metricCloudLabel: string
+    metricPlatformsValue: string
     metricPlatformsLabel: string
+    metricSpecialtyValue: string
     metricSpecialtyLabel: string
   }
   summary: {
@@ -74,6 +78,7 @@ export interface Translations {
     sectorEnterprise: string
     focusLabel: string
     focusText: string
+    yearsValue: string
     yearsLabel: string
     clientLabel: string
   }
@@ -82,12 +87,16 @@ export interface Translations {
     heading: string
     headingGradient: string
     desc: string
+    metricYearsValue: string
     metricYearsUnit: string
     metricYearsLabel: string
+    metricSectorsValue: string
     metricSectorsUnit: string
     metricSectorsLabel: string
+    metricDomainsValue: string
     metricDomainsUnit: string
     metricDomainsLabel: string
+    metricCasesValue: string
     metricCasesUnit: string
     metricCasesLabel: string
     affirmations: string[]
